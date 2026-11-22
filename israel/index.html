@@ -665,6 +665,12 @@ html:not(.js) .tour-stage{position:relative}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:rgba(201,168,106,.8);background:rgba(5,5,5,.8)}
 .field select option,.field select optgroup{background:var(--panel);color:var(--text)}
 .form .btn{margin-top:24px;width:100%}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.btn-wa{background:transparent;border-color:var(--line-strong);color:var(--text)}
+.btn-wa:hover{border-color:#25D366}
+.btn-wa svg{width:18px;height:18px;fill:#25D366;flex:none}
+.field .req{color:var(--accent);margin-inline-start:4px}
+.form .field .bad,.il-day .form .field .bad{border-color:#E0705A;box-shadow:0 0 0 3px rgba(224,112,90,.18)}
 .form-note{position:relative;margin:14px 0 0;font-size:.85rem;color:var(--text-3)}
 .success{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:clamp(24px,3vw,40px);background:rgba(12,12,13,.96);opacity:0;visibility:hidden;transition:opacity .6s var(--ease-out),visibility 0s linear .6s}
 .form.sent .success{opacity:1;visibility:visible;transition:opacity .6s var(--ease-out),visibility 0s}
@@ -1260,14 +1266,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <ul class="contact-list rv" style="--d:3">
           <li><span class="k">Email</span><a class="js-email" href="#consult">Add your email before launch</a></li>
           <li><span class="k">Phone</span><span class="js-phone">Add your phone before launch</span></li>
-          <li><span class="k">Markets</span><span>Cyprus and Israel</span></li>
         </ul>
       </div>
       <form class="form rv" style="--d:2" id="form" novalidate>
         <div class="fgrid">
-          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" placeholder="Full name" autocomplete="name" required></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email" required></div>
-          <div class="field full"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" dir="ltr" placeholder="+357 or +972 ..." autocomplete="tel"></div>
+          <div class="field"><label for="f-name">Your name<span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" placeholder="Full name" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email<span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" dir="ltr" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="field full"><label for="f-phone">Phone or WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" dir="ltr" placeholder="+357 or +972 ..." autocomplete="tel" required></div>
           <div class="field"><label for="f-int">I'm interested in</label><select id="f-int" name="interest">
             <optgroup label="Israel"><option value="il-invest">Commercial real estate to invest in</option><option value="il-own">Commercial real estate for my own use</option><option value="il-group">Joining a buyer group</option></optgroup>
             <optgroup label="Cyprus"><option value="cy-invest">A property to invest in</option><option value="cy-residency">A property for residency</option><option value="cy-relocation">A property to relocate to</option></optgroup>
@@ -1276,8 +1281,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <div class="field"><label for="f-bud">Equity to invest</label><select id="f-bud" name="budget"><option>Up to ₪500,000</option><option>₪500,000 to ₪1 million</option><option>₪1 to 2 million</option><option>₪2 to 5 million</option><option>Over ₪5 million</option><option value="other">Another amount</option></select><input id="f-bud-own" name="budget_own" type="text" inputmode="numeric" placeholder="Type an amount, e.g. ₪750,000" aria-label="Equity amount" style="margin-top:10px" hidden></div>
           <div class="field full"><label for="f-msg">Anything else?</label><textarea id="f-msg" name="message" placeholder="Areas, timing, questions"></textarea></div>
         </div>
-        <button class="btn btn-primary" type="submit">Request my consultation <span class="arrow" aria-hidden="true">&rarr;</span></button>
-        <p class="form-note">Sending opens your own email app with your request filled in.</p>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">Request my consultation <span class="arrow" aria-hidden="true">&rarr;</span></button><button class="btn btn-wa" type="submit" data-via="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>Send on WhatsApp</button></div>
+        <p class="form-note">Fields marked * are required (for WhatsApp, the email is optional). Choose email or WhatsApp, and your request opens ready to send.</p>
         <div class="success" role="status" aria-live="polite">
           <h3>Nearly there.</h3>
           <p>Your email app just opened with your request filled in. Press send, and we'll take it from there.</p>
@@ -1303,7 +1308,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <ul><li><a class="js-email" href="#consult">Add your email before launch</a></li><li class="js-phone">Add your phone before launch</li><li><a href="#consult">Book a consultation</a></li></ul>
       </div>
     </div>
-    <div class="fine"><span dir="ltr">&copy; 2026 Momentum Capital Group</span></div>
+    <div class="fine"><span dir="ltr">&copy; 2026 Momentum Capital Group</span><span>Images are illustrative only.</span><a href="../privacy/">Privacy policy</a></div>
   </div>
 </footer>
 
@@ -1313,6 +1318,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* ---------- client details (fill before launch) ---------- */
 const CONTACT_EMAIL = 'capitalgroupmomentum@gmail.com';
 const CONTACT_PHONE = '+972 54-770-9499';
+const WHATSAPP = '972547709499'; // digits only, for wa.me
 
 const ROOT = '../', PAGE = 'israel';
 const RTL = document.documentElement.dir === 'rtl';
@@ -1321,7 +1327,8 @@ const T = {
   needEmail: 'Please add a valid email.',
   subject: 'Private consultation request: ',
   name: 'Name', email: 'Email', phone: 'Phone or WhatsApp',
-  interest: 'Interested in', budget: 'Equity to invest'
+  interest: 'Interested in', budget: 'Equity to invest',
+  needPhone: 'Please add a phone number.', waHello: 'Hi, I’d like to book a private consultation.', waDone: 'WhatsApp just opened with your request filled in. Press send, and we’ll take it from there.'
 };
 /* ---------- this page's film ---------- */
 
@@ -2635,17 +2642,26 @@ form.addEventListener('submit', e => {
   const d = new FormData(form), name = (d.get('name') || '').trim(), email = (d.get('email') || '').trim();
   const nameEl = $('#f-name'), emailEl = $('#f-email');
   nameEl.setCustomValidity(name ? '' : T.needName);
-  emailEl.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : T.needEmail);
+  const wa = !!(e.submitter && e.submitter.dataset.via === 'wa');
+  emailEl.required = !wa;
+  emailEl.setCustomValidity((wa && !email) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : T.needEmail);
+  const phoneEl = $('#f-phone');
+  phoneEl.setCustomValidity(((d.get('phone') || '').match(/\d/g) || []).length >= 7 ? '' : T.needPhone);
+  [nameEl, emailEl, phoneEl].forEach(i => i.classList.toggle('bad', !i.checkValidity()));
   if (!form.reportValidity()) return;
   const txt = id => { const s = $(id); return s.options[s.selectedIndex].text; };
   const body = [
     T.name + ': ' + name, T.email + ': ' + email, T.phone + ': ' + (d.get('phone') || ''),
     T.interest + ': ' + txt('#f-int'), T.budget + ': ' + ($('#f-bud').value === 'other' && $('#f-bud-own').value.trim() ? $('#f-bud-own').value.trim() : txt('#f-bud')), '', (d.get('message') || '')
-  ].join('\n');
-  location.href = 'mailto:' + (CONTACT_EMAIL || '') + '?subject=' + encodeURIComponent(T.subject + name) + '&body=' + encodeURIComponent(body);
+  ].filter(l => l !== T.email + ': ').join('\n');
+  const doneP = form.querySelector('.success p');
+  if (!doneP.dataset.mail) doneP.dataset.mail = doneP.textContent;
+  if (wa) { window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(T.waHello + '\n\n' + body), '_blank', 'noopener'); doneP.textContent = T.waDone; }
+  else { location.href = 'mailto:' + (CONTACT_EMAIL || '') + '?subject=' + encodeURIComponent(T.subject + name) + '&body=' + encodeURIComponent(body); doneP.textContent = doneP.dataset.mail; }
   form.classList.add('sent');
+  clearTimeout(form._reset); form._reset = setTimeout(() => { form.classList.remove('sent'); form.reset(); $('#f-bud-own').hidden = true; }, 6000);
 });
-$$('#f-name,#f-email').forEach(i => i.addEventListener('input', () => i.setCustomValidity('')));
+$$('#f-name,#f-email,#f-phone').forEach(i => i.addEventListener('input', () => { i.setCustomValidity(''); i.classList.remove('bad'); }));
 /* equity: "another amount" opens a box to type the visitor's own figure */
 $('#f-bud').addEventListener('change', e => { const own = $('#f-bud-own'); own.hidden = e.target.value !== 'other'; if (!own.hidden) own.focus(); });
 
