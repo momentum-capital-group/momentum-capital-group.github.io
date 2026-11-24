@@ -30,14 +30,27 @@
   try {
     var pref = localStorage.getItem('mcg-lang');
     var he = (navigator.languages || [navigator.language || '']).some(function (l) { return /^(he|iw)\b/i.test(l); });
-    if (LANG === 'en' && !/[?&]lang=en\b/.test(location.search) && (pref === 'he' || (!pref && he))) location.replace(ALT + location.hash);
-    else if (LANG === 'he' && pref === 'en') location.replace(ALT + location.hash);
+    if (LANG === 'en' && !/[?&]lang=en\b/.test(location.search) && (pref === 'he' || (!pref && he))) { window.__langMove = true; location.replace(ALT + location.hash); }
+    else if (LANG === 'he' && pref === 'en') { window.__langMove = true; location.replace(ALT + location.hash); }
   } catch (e) {}
   try { if (sessionStorage.getItem('mcg-pos') || sessionStorage.getItem('mcg-go')) { d.classList.add('arriving'); setTimeout(function () { d.classList.remove('arriving'); }, 4000); } } catch (e) {}
   var SAVE = !!(navigator.connection && navigator.connection.saveData);
   function set() { d.classList.toggle('is-static', SAVE); d.classList.toggle('tour-static', SAVE); }
   set();
   window.__heroGate = { G: [], set: set };
+
+  (function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, q = location.search, film = !SAVE && !still && !location.hash;
+    try { film = film && sessionStorage.getItem('mm-opener') !== '1' && !sessionStorage.getItem('mcg-pos') && !sessionStorage.getItem('mcg-go'); } catch (e) {}
+    if (/[?&]opener=1\b/.test(q)) film = true;
+    if (/[?&]opener=0\b/.test(q)) film = false;
+    if (window.__langMove) film = false; /* this page is leaving for the other language: the film plays there */
+    var done; window.__opener = new Promise(function (res) { done = res; }); window.__openerDone = done;
+    if (!film) { done(); return; }
+    d.classList.add('opener-on');
+    /* never stuck: if the film's script hasn't run within 6 s, the site opens without it */
+    setTimeout(function () { if (!window.__openerReady) { d.classList.remove('opener-on'); done(); } }, 6000);
+  })();
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -489,6 +502,196 @@ body.hm .nav::before{background:linear-gradient(180deg,rgba(14,34,37,.95),rgba(1
 @media (max-aspect-ratio:2/3){.hm-bg::before{background:var(--shade),var(--img-m,var(--img)) 50% 50%/cover no-repeat}}
 .hm-photo>.wrap{position:relative}
 body.hm .j-say,body.hm .j-head,body.hm #markets .wrap>.h2,body.hm #markets .wrap>.lede{text-shadow:0 2px 26px rgba(0,0,0,.55)}
+/* peach daylight on the home page (client's choice, 2026-11-24): peach #FCE9DB, deep teal ink #0F4C5C, and mustard #D9A441
+   for numerals and lines only (too pale for small words on peach). The section's photo goes; the section is the colour */
+.pe-day{--text:#0F4C5C;--text-2:#2F5E69;--text-3:#5A7B83;--stone:#5A7B83;--line:rgba(15,76,92,.14);--line-strong:rgba(15,76,92,.32);--accent:#0F4C5C;--accent-hover:#166779;--accent-ink:#FFF6EF;--glow:#D9A441;--glow-soft:rgba(217,164,65,0);
+  --gold:linear-gradient(118deg,#B98529 0%,#D9A441 34%,#E9C27A 52%,#D9A441 70%,#B98529 100%);color:var(--text);background:#FCE9DB}
+.pe-day .hm-bg{display:none}
+body.hm .pe-day .j-say,body.hm .pe-day .j-head,body.hm .pe-day .wrap>.h2,body.hm .pe-day .wrap>.lede{text-shadow:none}
+body.hm .pe-day .j-step,body.hm .pe-day .j-card{background:#FFF6EF;border-color:rgba(15,76,92,.12);box-shadow:0 40px 80px -46px rgba(15,76,92,.42)}
+.pe-day .j-step::before,.pe-day .j-card::before{opacity:.03}
+.pe-day .j-step .n,.pe-day .j-card .n{color:#EBCFA6}
+.pe-day .near .j-step,.pe-day .near .j-card{border-color:rgba(217,164,65,.75)}
+.pe-day .near .j-step .n,.pe-day .near .j-card .n,html:not(.j-on) .pe-day .j-step .n,html:not(.j-on) .pe-day .j-card .n{color:#D9A441}
+.pe-day .kicker::before{background:linear-gradient(90deg,#D9A441,rgba(217,164,65,0))}
+.pe-day .btn-primary,.pe-day .btn-primary:hover{background:#0F4C5C;color:#FFF6EF;box-shadow:0 14px 34px -18px rgba(15,76,92,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+/* the client wants no photos on the home page but the globe: the market cards and the form's backdrop go plain too */
+.pe-day .bg,.pe-day .door .ph,.pe-day .door::before{display:none}
+body.hm #markets.pe-day .wrap>.h2,body.hm #markets.pe-day .wrap>.lede{text-shadow:none}
+body.hm .pe-day .door{background:#FFF6EF;border-color:rgba(15,76,92,.14);min-height:clamp(220px,30vh,320px);box-shadow:0 40px 80px -50px rgba(15,76,92,.4)}
+body.hm .pe-day .door:hover{border-color:rgba(217,164,65,.8)}
+.pe-day .door .part{color:#9A6F22}
+body.hm .pe-day .j-sq{background:#FFF6EF;border-color:rgba(15,76,92,.12);box-shadow:0 30px 60px -40px rgba(15,76,92,.4)}
+body.hm .pe-day .j-chip .j-in{background:#FFF6EF;border-color:rgba(15,76,92,.16);color:#0F4C5C;box-shadow:0 16px 40px -24px rgba(15,76,92,.4)}
+.pe-day .j-chip .j-in::before{background:#D9A441;box-shadow:none}
+.pe-day .j-bars i{background:linear-gradient(180deg,#BFD3D7,#8FB0B7);box-shadow:none}
+body.hm .pe-day .consult-grid>div:first-child{background:#FFF6EF;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(15,76,92,.12)}
+body.hm .pe-day .form{background:#FFF6EF;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(15,76,92,.12);box-shadow:0 40px 90px -50px rgba(15,76,92,.45)}
+.pe-day .field input,.pe-day .field select,.pe-day .field textarea{background:#fff;border-color:rgba(15,76,92,.2);color:#0F4C5C}
+.pe-day .field input::placeholder,.pe-day .field textarea::placeholder{color:#7F9AA0}
+/* on peach: the vision's key words in a deeper bronze (mustard is too pale for words), the outline button and the form's thank-you light too */
+.pe-day .j-big b{color:#8A621C}
+.pe-day .btn-ghost{background:#FFF6EF;color:#0F4C5C;border-color:rgba(15,76,92,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pe-day .btn-ghost:hover{background:#fff;border-color:rgba(15,76,92,.55)}
+body.hm .pe-day .success{background:#FFF6EF}
+.pe-day .field input:focus,.pe-day .field select:focus,.pe-day .field textarea:focus{background-color:#fff;border-color:#0F4C5C}
+/* the fine drawing lines (assets/blueprint.js): the section's one-screen sticky layer, without its photo, holds an
+   architect's elevation in thin teal lines that draws itself with --pr; dimension ticks and grid bubbles in mustard */
+.pe-day > .bp-on{display:block!important;background:none!important;opacity:calc(clamp(0,var(--pr,0) * 7,1) * clamp(0,(1 - var(--pr,0)) * 7,1))}
+.pe-day > .bp-on::before,.pe-day > .bp-on::after,.pe-day > .bp-on i{display:none!important}
+.bp{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;pointer-events:none}
+.bp path,.bp circle{fill:none;stroke:#0F4C5C;stroke-opacity:.24;stroke-width:1.15;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:calc(1 - clamp(0,(var(--pr,0) - var(--s,0)) / var(--d,.3),1))}
+.bp .ax{stroke-opacity:.1}
+.bp .g{stroke:#B98529;stroke-opacity:.6}
+@media (prefers-reduced-motion:reduce){.bp path,.bp circle{stroke-dashoffset:0}}
+/* the plans' thin lines (doors, windows, stairs, furniture) */
+.bp .thin{stroke-opacity:.17;stroke-width:.9}
+/* the pen's tip, shown only while it writes */
+.bp .pen{fill:#D9A441;opacity:0;transition:opacity .25s}
+.bp .pen-r{fill:none;stroke:#D9A441;stroke-opacity:.45;stroke-width:1;opacity:0;transition:opacity .25s}
+.bp.writing .pen,.bp.writing .pen-r{opacity:1}
+/* the form's backdrop is flipped for Hebrew (for its old photo); the drawings must read the right way round */
+.pe-day > .bp-on{transform:none!important}
+/* colour and names on the plans (client, 2026-11-24): a soft wash under each room that comes in behind the pen, and the
+   room's name in small letters; the drawing's title a step larger and underlined */
+.bp path.wash{stroke:none;fill:var(--c);fill-opacity:0;stroke-dasharray:none;transition:fill-opacity 1.1s ease}
+.bp path.wash.on{fill-opacity:var(--o)}
+.bp .lb{font:500 15px var(--f-body);fill:#0F4C5C;text-anchor:middle;opacity:0;transform:translateY(6px);transform-box:fill-box;transition:opacity .8s ease,transform .8s ease}
+.bp .lb.title{font:600 17px var(--f-body);letter-spacing:.04em;text-anchor:start;text-decoration:underline;text-decoration-color:#D9A441;text-underline-offset:5px}
+[dir=rtl] .bp .lb.title{text-anchor:start}
+.bp .lb.on{opacity:.78;transform:none}
+/* the partition before the consultation: a wall as a plan draws it (two faces and hatching) with a door opening in the
+   middle, and the consultation's own, deeper peach beyond it */
+.pe-wall{display:flex;align-items:flex-start;gap:0;height:100px;padding:0 var(--gutter);background:#FCE9DB}
+.pe-wall i{flex:1;height:12px;margin-top:20px;border-top:1.5px solid rgba(15,76,92,.7);border-bottom:1.5px solid rgba(15,76,92,.7);background:repeating-linear-gradient(45deg,rgba(15,76,92,.4) 0 1px,transparent 1px 7px)}
+.pe-wall svg{flex:none;width:90px;height:100px;overflow:visible}
+.pe-wall path{fill:none;stroke:rgba(15,76,92,.7);stroke-width:1.5}
+.pe-wall .arc{stroke:#B98529;stroke-width:1.2;stroke-dasharray:3 4}
+body.hm #consult.pe-day{background:#F7DCC8}
+/* deep teal and mustard (client, 2026-11-24: "more serious, more power"; option ו): the light sections turn into the
+   brand's teal at its deepest, ivory words, mustard for buttons, numbers and lines; the cards a step lighter */
+body.hm .pe-day{--text:#EAF1EF;--text-2:#BFD1CF;--text-3:#8FAAAB;--stone:#8FAAAB;--line:rgba(234,241,239,.14);--line-strong:rgba(217,164,65,.45);--accent:#D9A441;--accent-hover:#E9C27A;--accent-ink:#0C2E36;--glow:#E9C27A;
+  --gold:linear-gradient(118deg,#B98529 0%,#D9A441 34%,#F0CF8C 52%,#D9A441 70%,#B98529 100%);background:#0C2E36;color:var(--text)}
+body.hm #consult.pe-day{background:#0A262D}
+body.hm .pe-day .j-step,body.hm .pe-day .j-card,body.hm .pe-day .j-sq,body.hm .pe-day .door,body.hm .pe-day .form,body.hm .pe-day .consult-grid>div:first-child{background:#123B45;border-color:rgba(217,164,65,.22);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+body.hm .pe-day .j-chip .j-in{background:#123B45;border-color:rgba(217,164,65,.3);color:#EAF1EF}
+.pe-day .j-step .n,.pe-day .j-card .n{color:rgba(217,164,65,.42)}
+.pe-day .near .j-step .n,.pe-day .near .j-card .n,html:not(.j-on) .pe-day .j-step .n,html:not(.j-on) .pe-day .j-card .n{color:#D9A441}
+.pe-day .near .j-step,.pe-day .near .j-card{border-color:rgba(217,164,65,.75)}
+.pe-day .j-big b{color:#E9C27A}
+.pe-day .door .part{color:#D9A441}
+body.hm .pe-day .door:hover{border-color:rgba(217,164,65,.8)}
+.pe-day .j-bars i{background:linear-gradient(180deg,#3C6C74,#24515A)}
+.pe-day .btn-primary,.pe-day .btn-primary:hover{background:#D9A441;color:#0C2E36;box-shadow:0 14px 34px -16px rgba(217,164,65,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.pe-day .btn-ghost{background:transparent;color:#EAF1EF;border-color:rgba(234,241,239,.35)}
+.pe-day .btn-ghost:hover{background:rgba(234,241,239,.08);border-color:rgba(217,164,65,.7)}
+.pe-day .field input,.pe-day .field select,.pe-day .field textarea{background:#0E3540;border-color:rgba(234,241,239,.18);color:#EAF1EF}
+.pe-day .field input::placeholder,.pe-day .field textarea::placeholder{color:#7F9AA0}
+.pe-day .field input:focus,.pe-day .field select:focus,.pe-day .field textarea:focus{background-color:#0F3A45;border-color:#D9A441}
+body.hm .pe-day .success{background:#123B45}
+.pe-wall{background:#0C2E36}
+.pe-wall i{border-color:rgba(234,241,239,.45);background:repeating-linear-gradient(45deg,rgba(234,241,239,.22) 0 1px,transparent 1px 7px)}
+.pe-wall path{stroke:rgba(234,241,239,.5)}
+/* the plans on the dark teal: pale lines, the rooms' colours quieter */
+.bp path,.bp circle{stroke:#A9C9CB;stroke-opacity:.3}
+.bp .thin{stroke-opacity:.22}
+.bp .ax{stroke-opacity:.14}
+.bp .g{stroke:#D9A441;stroke-opacity:.7}
+.bp path.wash.on{fill-opacity:calc(var(--o) * .5)}
+.bp .lb{fill:#EAF1EF}
+/* charcoal, gold frames and dark blue (client, 2026-11-24, after the deep teal): charcoal sections, the cards and the
+   form in dark navy inside a double gold frame (a gold line and a fine inner one), champagne gold for buttons and
+   numbers, ivory words; the consultation in deep navy to stand apart */
+body.hm .pe-day{--text:#EFEAE1;--text-2:#C8C2B8;--text-3:#9A958C;--stone:#9A958C;--line:rgba(239,234,225,.12);--line-strong:rgba(201,168,106,.5);--accent:#C9A86A;--accent-hover:#E3C890;--accent-ink:#15120C;--glow:#E3C890;
+  --gold:linear-gradient(118deg,#8E6B34 0%,#C9A465 22%,#F2DEAE 46%,#D4B173 60%,#A07D40 82%,#7E5E2B 100%);background:#1B1D20;color:var(--text)}
+body.hm #consult.pe-day{background:#0E1A2B}
+body.hm .pe-day .j-step,body.hm .pe-day .j-card,body.hm .pe-day .j-sq,body.hm .pe-day .door,body.hm .pe-day .form,body.hm .pe-day .consult-grid>div:first-child{background:#13223A;border:1px solid rgba(201,168,106,.6);
+  box-shadow:inset 0 0 0 5px #13223A,inset 0 0 0 6px rgba(201,168,106,.28),0 40px 80px -40px rgba(0,0,0,.7)}
+body.hm .pe-day .j-chip .j-in{background:#13223A;border-color:rgba(201,168,106,.55);color:#EFEAE1}
+.pe-day .j-step .n,.pe-day .j-card .n{color:rgba(201,168,106,.45)}
+.pe-day .near .j-step .n,.pe-day .near .j-card .n,html:not(.j-on) .pe-day .j-step .n,html:not(.j-on) .pe-day .j-card .n{color:#D9BC82}
+.pe-day .near .j-step,.pe-day .near .j-card{border-color:#C9A86A}
+.pe-day .j-big b{color:#E3C890}
+.pe-day .door .part{color:#C9A86A}
+body.hm .pe-day .door:hover{border-color:#E3C890}
+.pe-day .j-bars i{background:linear-gradient(180deg,#2E3F5C,#1B2A44)}
+.pe-day .btn-primary,.pe-day .btn-primary:hover{background:var(--gold);background-size:170% 100%;color:#15120C;box-shadow:0 12px 34px -18px rgba(201,168,106,.7),inset 0 1px 0 rgba(255,244,214,.5),inset 0 -1px 0 rgba(90,64,24,.35)}
+.pe-day .btn-ghost{background:transparent;color:#EFEAE1;border-color:rgba(201,168,106,.55)}
+.pe-day .btn-ghost:hover{background:rgba(201,168,106,.08);border-color:#C9A86A}
+.pe-day .field input,.pe-day .field select,.pe-day .field textarea{background:#0F1B2E;border-color:rgba(201,168,106,.28);color:#EFEAE1}
+.pe-day .field input:focus,.pe-day .field select:focus,.pe-day .field textarea:focus{background-color:#122036;border-color:#C9A86A}
+body.hm .pe-day .success{background:#13223A}
+.pe-wall{background:#1B1D20}
+.pe-wall i{border-color:rgba(201,168,106,.55);background:repeating-linear-gradient(45deg,rgba(201,168,106,.25) 0 1px,transparent 1px 7px)}
+.pe-wall path{stroke:rgba(201,168,106,.6)}
+.pe-wall .arc{stroke:#E3C890}
+/* the plans: pale stone lines on the charcoal, details in gold, rooms tinted towards navy and sand */
+.bp path,.bp circle{stroke:#C9C3B8;stroke-opacity:.26}
+.bp .g{stroke:#C9A86A;stroke-opacity:.75}
+.bp .pen{fill:#E3C890}.bp .pen-r{stroke:#E3C890}
+.bp .lb{fill:#EFEAE1}
+.bp .lb.title{text-decoration-color:#C9A86A}
+/* the frame of the page in the same charcoal: the top bar and the page's own ground (it shows at the footer) */
+body.hm{--canvas:#1B1D20;background:#1B1D20}
+body.hm .nav::before{background:linear-gradient(180deg,rgba(27,29,32,.96),rgba(27,29,32,.88))}
+/* cream from the consultation to the end of the page (client, 2026-11-24): the charcoal page closes on a light, warm
+   cream; navy words, a deeper gold that holds up on cream, the cards in ivory inside the same double gold frame */
+body.hm #consult.pe-day,body.hm .foot{--text:#16213A;--text-2:#475066;--text-3:#6B7183;--stone:#7A6A4C;--line:rgba(22,33,58,.14);--line-strong:rgba(168,132,63,.5);--accent:#A8843F;--accent-hover:#8E6E30;--accent-ink:#FFFDF8;background:#F4EDE1;color:var(--text)}
+body.hm #consult.pe-day .form,body.hm #consult.pe-day .consult-grid>div:first-child{background:#FBF7F0;border:1px solid rgba(168,132,63,.65);
+  box-shadow:inset 0 0 0 5px #FBF7F0,inset 0 0 0 6px rgba(168,132,63,.3),0 40px 80px -46px rgba(22,33,58,.35)}
+#consult.pe-day .field input,#consult.pe-day .field select,#consult.pe-day .field textarea{background:#fff;border-color:rgba(22,33,58,.2);color:#16213A}
+#consult.pe-day .field input::placeholder,#consult.pe-day .field textarea::placeholder{color:#8A8F9C}
+#consult.pe-day .field input:focus,#consult.pe-day .field select:focus,#consult.pe-day .field textarea:focus{background-color:#fff;border-color:#A8843F}
+#consult.pe-day .btn-ghost{color:#16213A;border-color:rgba(168,132,63,.6)}
+#consult.pe-day .btn-ghost:hover{background:rgba(168,132,63,.08)}
+body.hm #consult.pe-day .success{background:#FBF7F0}
+/* the plans behind the form: navy lines and gold details on the cream */
+#consult .bp path,#consult .bp circle{stroke:#16213A;stroke-opacity:.2}
+#consult .bp .thin{stroke-opacity:.15}
+#consult .bp .g{stroke:#A8843F;stroke-opacity:.7}
+#consult .bp path.wash.on{fill-opacity:var(--o)}
+#consult .bp .lb{fill:#16213A}
+#consult .bp .lb.title{text-decoration-color:#A8843F}
+/* the partition: charcoal above, cream beyond the door */
+.pe-wall{background:linear-gradient(180deg,#1B1D20 0 50%,#F4EDE1 50% 100%)}
+body.hm .foot{border-top-color:rgba(168,132,63,.35)}
+body.hm .foot .fine{border-top-color:rgba(22,33,58,.14)}
+/* the cards in cream too (client, 2026-11-24: "the slides on cream, not blue"): every card on the charcoal sections is
+   ivory inside the double gold frame, with navy words and a deeper gold for its numbers */
+body.hm .pe-day .j-step,body.hm .pe-day .j-card,body.hm .pe-day .j-sq,body.hm .pe-day .door,body.hm .pe-day .j-chip .j-in{--text:#16213A;--text-2:#475066;--text-3:#6B7183;--stone:#7A6A4C;--accent:#A8843F;
+  background:#FBF7F0;color:var(--text);border:1px solid rgba(168,132,63,.7);box-shadow:inset 0 0 0 5px #FBF7F0,inset 0 0 0 6px rgba(168,132,63,.32),0 40px 80px -40px rgba(0,0,0,.65)}
+body.hm .pe-day .j-chip .j-in{box-shadow:0 16px 40px -20px rgba(0,0,0,.6)}
+.pe-day .j-step .n,.pe-day .j-card .n{color:rgba(168,132,63,.5)}
+.pe-day .near .j-step .n,.pe-day .near .j-card .n,html:not(.j-on) .pe-day .j-step .n,html:not(.j-on) .pe-day .j-card .n{color:#A8843F}
+.pe-day .near .j-step,.pe-day .near .j-card{border-color:#A8843F}
+.pe-day .door .part{color:#8E6E30}
+.pe-day .j-step .btn-ghost,.pe-day .j-card .btn-ghost{color:#16213A;border-color:rgba(168,132,63,.6)}
+/* the opening film (assets/opener.js): full screen over everything until it burns away into the globe */
+.opener{display:none}
+.opener-on{overflow:hidden}
+.opener-on .opener{display:block;position:fixed;inset:0;z-index:200;background:#000;overflow:hidden}
+.opener.burning{background:transparent}
+.op-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+@media (orientation:portrait){.op-video{object-fit:contain}}
+.op-burn{position:absolute;inset:0;width:100%;height:100%;display:none}
+.opener.gl .op-burn{display:block}
+.opener.gl .op-video{visibility:hidden}
+.op-sound,.op-skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));z-index:2;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;border:1px solid rgba(255,246,239,.3);background:rgba(15,76,92,.4);color:#FFF6EF;
+  font:500 13px/1 var(--f-body);letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .3s,border-color .3s}
+.op-sound{left:22px}.op-skip{right:22px}
+.op-sound:hover,.op-skip:hover{background:rgba(217,164,65,.4);border-color:rgba(217,164,65,.8)}
+.op-sound svg{width:16px;height:16px;fill:#FFF6EF}
+.op-sound svg .w{fill:none;stroke:#FFF6EF;stroke-width:1.6;stroke-linecap:round;opacity:.35}
+.op-sound.on svg .w{opacity:1}
+.op-hint{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:grid;justify-items:center;gap:10px;
+  color:#FFF6EF;font:500 11px/1 var(--f-body);letter-spacing:.3em;text-transform:uppercase;opacity:0;transition:opacity 1s}
+[lang=he] .op-hint{letter-spacing:.1em;font-size:13px}
+.op-hint i{display:block;width:1px;height:34px;background:linear-gradient(#D9A441,transparent);animation:op-hint 1.8s ease-in-out infinite}
+.opener.hinting .op-hint{opacity:.45}
+.opener.ended .op-hint{opacity:1}
+.opener.burning .op-sound,.opener.burning .op-skip,.opener.burning .op-hint{opacity:0;pointer-events:none;transition:opacity .3s}
+@keyframes op-hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 body.hm .j-sq,body.hm .j-step,body.hm .j-card{background:linear-gradient(160deg,rgba(26,52,56,.93),rgba(11,28,31,.95));border-color:rgba(170,215,205,.16)}
 body.hm .j-chip .j-in{background:linear-gradient(180deg,#1C3E42,#0F2629);border-color:rgba(170,215,205,.18)}
 /* the dive: at the end of the Cyprus film the camera falls toward Paphos and lands on the villa tour's first frame */
@@ -1028,6 +1231,14 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 </style>
 </head>
 <body class="hm">
+<div class="opener" aria-hidden="true" data-src="assets/video/opener.mp4" data-src-m="assets/video/opener-m.mp4" data-sound-on="Sound on" data-sound-off="Sound off">
+  <video class="op-video" playsinline muted preload="auto"></video>
+  <canvas class="op-burn"></canvas>
+  <button class="op-sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound on</span></button>
+  <button class="op-skip" type="button">Skip</button>
+  <div class="op-hint"><span>Scroll</span><i></i></div>
+</div>
+<script async src="assets/opener.js"></script>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="mkFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E5E64"/><stop offset=".38" stop-color="#1F1F22"/><stop offset="1" stop-color="#070708"/></linearGradient><symbol id="mk" viewBox="198.5 341.3 244 244"><path d="M318.4 357.0L323.0 356.6L327.0 357.6L329.0 358.8L331.3 361.0L333.0 363.4L334.2 366.0L334.7 369.0L334.7 446.0L334.0 449.0L333.0 451.0L330.5 454.0L327.0 456.4L322.0 457.6L317.0 457.1L312.8 455.0L310.8 453.0L308.8 450.0L307.8 446.0L307.8 368.0L309.0 364.4L311.4 361.0L314.0 358.7Z" style="transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--ka1,1));opacity:min(1,calc(var(--ka1,1) * 4))"/><path d="M299.4 461.0L304.0 460.4L308.0 461.5L311.7 464.0L314.1 467.0L315.8 472.0L315.7 476.0L314.5 480.0L311.5 484.0L231.0 530.3L226.0 531.0L222.0 530.3L218.3 528.0L215.6 525.0L213.6 520.0L213.8 516.0L215.8 511.0L219.0 507.4L282.0 470.6L296.0 462.5Z" style="transform-box:fill-box;transform-origin:104.6% 4.1%;transform:scale(var(--ka2,1));opacity:min(1,calc(var(--ka2,1) * 4))"/><path d="M335.6 461.0L340.0 460.5L344.0 461.9L420.0 506.9L423.2 510.0L424.4 512.0L425.4 515.0L425.6 520.0L424.7 523.0L423.5 525.0L420.0 528.5L417.0 530.2L413.0 530.7L409.0 530.4L405.0 528.4L364.0 504.3L330.2 484.0L328.3 482.0L326.6 479.0L325.6 475.0L325.7 472.0L326.6 469.0L329.2 465.0L332.0 462.6Z" style="transform-box:fill-box;transform-origin:-5.1% 4%;transform:scale(var(--ka3,1));opacity:min(1,calc(var(--ka3,1) * 4))"/></symbol><symbol id="wmtop" viewBox="506 387 1081 100"><path d="M517.2 391.0L521.0 391.1L522.0 392.0L567.0 451.2L568.0 450.7L570.1 448.0L614.0 391.1L626.0 391.2L626.5 392.0L626.6 426.0L626.6 478.0L626.5 483.0L626.0 483.7L615.0 483.8L613.6 483.0L613.8 413.0L613.0 411.9L597.8 431.0L572.0 464.7L571.0 465.6L570.0 465.7L564.0 465.7L562.6 465.0L522.0 411.6L521.5 412.0L521.4 413.0L521.4 483.0L521.0 483.7L520.0 483.8L510.0 483.8L509.0 483.2L508.8 392.0L510.0 391.1Z"/><path d="M712.3 390.0L717.0 389.5L726.0 389.5L736.0 390.7L746.0 393.7L753.0 396.7L762.0 402.7L769.0 409.4L774.3 417.0L777.5 424.0L779.5 432.0L779.7 437.0L779.4 443.0L777.3 451.0L773.5 459.0L769.2 465.0L761.9 472.0L756.0 476.4L746.0 481.2L734.0 484.3L720.0 485.1L709.0 484.1L698.0 481.1L691.0 478.1L686.0 475.3L678.2 469.0L674.0 464.4L670.8 460.0L666.9 452.0L664.5 442.0L664.8 432.0L665.9 427.0L667.7 422.0L669.7 418.0L672.8 413.0L680.0 404.8L685.0 400.8L690.0 397.7L696.0 394.6L701.0 392.8ZM713.0 400.9L703.0 403.7L695.0 407.7L688.0 413.3L682.0 421.0L679.8 425.0L678.8 428.0L677.6 435.0L677.8 443.0L678.8 447.0L680.8 452.0L684.7 458.0L691.0 464.2L694.0 466.3L701.1 470.0L711.0 473.1L721.0 474.3L732.0 473.3L740.0 471.2L747.0 468.2L752.0 465.2L758.4 459.0L761.4 455.0L765.2 447.0L766.3 441.0L766.3 435.0L765.3 429.0L763.1 423.0L761.5 420.0L755.8 413.0L749.0 407.7L744.0 404.9L739.0 402.8L730.0 400.7L721.0 400.3Z"/><path d="M818.3 391.0L829.0 390.9L830.8 392.0L874.0 450.8L875.0 450.7L919.2 392.0L921.0 390.9L931.0 390.8L932.0 391.4L932.3 392.0L932.5 402.0L932.4 481.0L932.0 483.5L931.0 483.9L921.0 483.7L920.0 483.6L919.4 483.0L919.5 413.0L919.0 411.9L879.3 464.0L878.0 465.4L877.0 465.5L871.0 465.5L869.6 465.0L831.0 412.2L830.0 412.6L829.9 483.0L829.0 483.9L818.0 483.5L817.5 483.0L817.4 477.0L817.4 392.0Z"/><path d="M977.9 391.0L1055.0 391.0L1055.6 392.0L1055.6 400.0L1055.0 401.2L991.0 401.3L990.0 401.8L989.6 430.0L990.0 430.8L991.0 431.2L1043.0 431.2L1043.8 432.0L1044.0 438.0L1043.8 441.0L1043.0 441.6L991.0 441.6L990.0 441.9L989.7 443.0L989.6 472.0L990.0 473.0L996.0 473.3L1055.0 473.4L1055.6 474.0L1055.6 477.0L1055.5 483.0L1055.0 483.7L982.0 483.9L978.0 483.8L977.0 483.3L976.8 392.0Z"/><path d="M1097.8 391.0L1108.0 390.9L1110.0 391.4L1176.0 464.4L1177.2 464.0L1177.1 392.0L1178.0 391.0L1189.0 391.1L1189.9 392.0L1190.2 398.0L1190.0 483.0L1189.0 483.9L1177.0 483.6L1111.0 410.9L1110.3 412.0L1110.2 483.0L1109.0 483.8L1098.0 483.8L1097.2 483.0L1097.1 478.0L1097.2 395.0L1097.3 392.0Z"/><path d="M1222.7 391.0L1309.0 390.9L1310.2 392.0L1310.3 400.0L1309.9 401.0L1309.0 401.4L1273.0 401.4L1272.0 402.0L1272.0 477.0L1271.8 483.0L1271.0 483.8L1260.0 483.8L1259.1 483.0L1258.9 402.0L1258.0 401.3L1223.0 401.3L1222.3 400.0L1222.3 392.0Z"/><path d="M1338.8 391.0L1350.0 391.0L1350.8 392.0L1350.9 448.0L1351.7 454.0L1353.5 459.0L1357.5 465.0L1361.0 468.0L1364.0 470.0L1372.0 473.2L1378.0 474.2L1382.0 474.3L1386.0 474.1L1392.0 473.0L1399.8 470.0L1403.0 468.1L1407.0 464.8L1409.4 462.0L1411.2 459.0L1413.1 453.0L1413.8 448.0L1413.8 392.0L1415.0 391.0L1426.1 391.0L1426.7 392.0L1426.5 453.0L1425.3 458.0L1422.0 465.0L1419.3 469.0L1414.5 474.0L1409.0 478.2L1400.0 482.3L1393.0 484.2L1381.0 485.2L1371.0 484.3L1361.0 481.2L1357.0 479.2L1351.0 475.2L1346.6 471.0L1342.9 466.0L1339.5 459.0L1337.7 451.0L1337.6 393.0L1337.6 392.0Z"/><path d="M1467.6 391.0L1479.0 390.9L1480.0 391.5L1519.7 445.0L1525.0 451.4L1571.0 391.7L1573.0 390.8L1583.4 391.0L1584.2 392.0L1584.2 396.0L1584.0 483.2L1583.0 483.9L1573.0 483.8L1571.7 483.0L1571.6 413.0L1571.0 411.7L1550.7 437.0L1529.4 465.0L1528.0 465.7L1521.0 465.7L1519.9 465.0L1481.0 412.3L1480.1 413.0L1480.1 483.0L1479.0 483.9L1468.0 483.8L1467.1 483.0L1467.1 478.0L1467.0 392.0Z"/></symbol><symbol id="wmsub" viewBox="620 528 845 50"><path d="M648.2 534.0L655.0 533.6L661.0 534.7L666.2 537.0L666.7 538.0L666.4 539.0L665.0 541.2L660.0 539.0L656.0 537.8L650.0 537.7L646.0 538.7L642.0 541.0L638.9 545.0L637.6 549.0L637.1 555.0L637.8 560.0L638.7 562.0L642.0 566.1L645.0 568.2L648.0 569.4L652.0 570.0L658.0 569.3L665.0 566.2L667.2 569.0L666.5 570.0L664.0 571.5L659.0 573.3L651.0 573.9L647.0 573.5L643.0 572.3L639.1 570.0L636.9 568.0L634.6 565.0L632.6 560.0L631.7 555.0L631.8 551.0L632.7 547.0L634.6 543.0L638.0 538.9L641.0 536.6L645.0 534.8Z"/><path d="M717.3 535.0L718.0 534.5L722.0 534.4L723.0 534.5L724.1 536.0L726.5 542.0L739.3 569.0L740.8 573.0L740.0 573.5L737.0 573.5L735.7 573.0L731.1 563.0L730.0 562.2L729.0 562.2L711.0 562.3L709.5 564.0L705.5 573.0L704.0 573.6L701.0 573.5L700.4 573.0ZM720.0 540.0L712.4 557.0L712.5 558.0L713.0 558.4L728.0 558.4L728.6 558.0L728.5 557.0L721.0 540.1Z"/><path d="M776.0 535.0L777.0 534.3L778.0 534.3L794.0 534.3L797.0 534.6L800.0 535.5L803.0 537.4L805.4 540.0L806.4 542.0L807.2 546.0L806.7 550.0L805.5 553.0L802.0 556.2L799.0 557.5L795.0 558.3L782.0 558.4L781.4 559.0L781.4 572.0L781.0 573.2L780.0 573.5L777.0 573.4L776.1 572.0ZM782.0 537.9L781.2 539.0L781.2 553.0L781.2 554.0L782.0 554.7L795.0 554.4L798.0 553.5L801.0 551.0L802.3 548.0L802.4 545.0L801.4 542.0L799.0 539.6L797.0 538.7L793.5 538.0Z"/><path d="M843.5 535.0L845.0 534.3L848.0 534.5L848.6 535.0L848.8 536.0L848.8 572.0L848.6 573.0L848.0 573.5L844.0 573.3L843.4 572.0Z"/><path d="M885.5 535.0L886.0 534.5L888.0 534.4L918.0 534.3L919.0 534.4L919.5 535.0L919.5 537.0L919.0 537.8L906.0 537.9L904.8 539.0L904.8 572.0L904.6 573.0L904.0 573.5L901.0 573.4L900.1 572.0L900.0 539.0L899.0 537.8L886.0 537.9L885.4 537.0Z"/><path d="M964.3 535.0L965.0 534.5L968.0 534.4L970.1 535.0L985.3 568.0L987.0 572.0L987.0 573.3L983.0 573.5L982.5 573.0L978.0 563.3L977.0 562.3L976.0 562.2L957.0 562.6L951.7 573.0L951.0 573.5L948.0 573.6L947.0 573.0L952.9 559.0ZM967.0 539.7L966.0 541.1L962.5 549.0L959.0 557.0L958.9 558.0L960.0 558.4L975.0 558.3L975.1 557.0L968.0 541.0Z"/><path d="M1022.4 535.0L1023.0 534.4L1024.0 534.4L1027.0 534.5L1027.4 535.0L1027.6 569.0L1029.0 569.5L1048.0 569.4L1049.3 570.0L1049.5 572.0L1049.0 573.3L1024.0 573.6L1022.6 573.0Z"/><path d="M1145.2 534.0L1151.0 533.7L1157.0 534.6L1162.5 537.0L1163.5 538.0L1163.2 539.0L1162.0 541.1L1156.0 538.8L1151.0 537.7L1148.0 537.7L1142.0 538.9L1139.0 540.5L1135.7 544.0L1133.6 548.0L1132.7 554.0L1133.6 560.0L1136.6 565.0L1141.0 568.3L1144.0 569.4L1148.0 570.0L1156.0 569.3L1159.0 568.2L1160.2 567.0L1160.0 557.2L1159.0 556.5L1150.0 556.5L1149.0 556.0L1148.7 555.0L1149.0 553.2L1150.0 552.7L1164.6 553.0L1165.2 554.0L1165.1 569.0L1164.0 570.4L1159.0 572.6L1155.0 573.6L1149.0 574.2L1143.0 573.5L1139.0 572.3L1135.1 570.0L1131.9 567.0L1130.5 565.0L1128.7 561.0L1127.8 556.0L1127.8 551.0L1128.7 547.0L1130.5 543.0L1133.1 540.0L1137.0 536.9L1141.2 535.0Z"/><path d="M1203.5 535.0L1205.0 534.3L1225.0 534.6L1229.0 535.8L1232.7 539.0L1234.3 542.0L1234.7 544.0L1234.6 547.0L1234.0 550.0L1232.0 553.3L1229.0 555.5L1225.4 557.0L1225.4 558.0L1235.0 572.2L1235.5 573.0L1235.0 573.6L1231.0 573.6L1230.0 573.1L1220.0 558.4L1219.0 557.7L1218.0 557.6L1210.0 557.6L1208.7 558.0L1208.3 559.0L1208.2 573.0L1207.0 573.5L1205.0 573.5L1203.6 573.0ZM1210.0 537.9L1209.0 538.1L1208.4 539.0L1208.3 553.0L1209.0 553.7L1223.0 553.5L1226.7 552.0L1229.0 549.6L1229.8 547.0L1229.6 544.0L1229.0 542.2L1227.0 539.7L1225.0 538.7L1222.0 538.0Z"/><path d="M1287.2 534.0L1295.0 533.8L1302.0 535.8L1305.0 537.7L1308.4 541.0L1310.4 544.0L1311.7 547.0L1312.6 551.0L1312.6 556.0L1312.2 559.0L1310.4 564.0L1307.4 568.0L1305.0 570.2L1301.9 572.0L1298.0 573.4L1294.0 574.1L1289.0 574.0L1284.0 573.2L1280.0 571.5L1277.0 569.5L1274.0 566.4L1270.8 560.0L1270.1 554.0L1270.6 549.0L1271.5 546.0L1273.6 542.0L1276.4 539.0L1279.1 537.0L1284.0 534.7ZM1287.0 537.9L1284.0 538.9L1281.0 540.7L1278.7 543.0L1276.8 546.0L1275.4 551.0L1275.3 555.0L1275.8 559.0L1277.0 561.9L1279.0 564.6L1282.0 567.4L1284.0 568.5L1287.0 569.5L1291.0 570.1L1297.0 569.4L1301.0 567.5L1302.8 566.0L1304.5 564.0L1306.1 561.0L1307.5 555.0L1307.2 551.0L1306.2 547.0L1305.4 545.0L1303.1 542.0L1298.0 538.8L1293.0 537.6Z"/><path d="M1348.8 535.0L1350.0 534.4L1353.0 534.5L1353.6 535.0L1353.8 559.0L1354.7 564.0L1357.0 567.0L1359.0 568.3L1362.0 569.5L1366.0 570.0L1370.0 569.6L1373.0 568.7L1375.0 567.5L1377.4 565.0L1378.3 563.0L1379.0 558.0L1379.1 535.0L1380.0 534.4L1382.0 534.4L1383.0 534.4L1383.7 535.0L1383.9 561.0L1383.4 564.0L1382.5 566.0L1381.3 568.0L1379.0 570.3L1376.0 572.2L1373.0 573.3L1365.0 574.1L1361.0 573.6L1357.0 572.4L1354.5 571.0L1352.4 569.0L1350.5 566.0L1348.9 561.0Z"/><path d="M1421.6 535.0L1423.0 534.3L1440.0 534.4L1446.0 535.5L1448.7 537.0L1451.6 540.0L1452.5 542.0L1453.2 545.0L1453.1 548.0L1451.8 552.0L1450.0 554.5L1447.0 556.6L1441.0 558.3L1428.0 558.5L1427.0 558.9L1426.8 572.0L1426.6 573.0L1426.0 573.5L1423.0 573.5L1422.0 573.1L1421.6 572.0ZM1428.0 537.8L1426.8 539.0L1427.0 554.3L1428.0 554.7L1440.0 554.6L1444.0 553.4L1446.8 551.0L1447.8 549.0L1448.1 545.0L1447.0 542.1L1445.0 539.8L1443.0 538.7L1439.0 537.9Z"/></symbol><symbol id="lockupSym" viewBox="198 341 1390 240"><use href="#mk" x="198.5" y="341.3" width="244" height="244"/><use href="#wmtop" x="506" y="387" width="1081" height="100"/><use href="#wmsub" x="620" y="528" width="845" height="50"/></symbol></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="veil" aria-hidden="true"><span class="m3d" data-spin></span></div>
@@ -1117,7 +1328,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </section>
 
   <!-- phones have no film, so the four lines of the film get their own short flight -->
-  <section class="journey says static-only" id="opening" aria-label="Why Momentum" data-unit="39" data-mono="10">
+  <section class="journey says static-only pe-day" id="opening" aria-label="Why Momentum" data-unit="39" data-mono="10">
     <div class="j-stage">
       <div class="j-world">
         <div class="j-item" data-stop data-p="0,0,0"><div class="j-in j-say"><h2 class="j-h sm">There are plenty of opportunities. Only a few are truly good.</h2><p>In a market full of projects and promises, it's hard to know what stands behind each offer.</p></div></div>
@@ -1130,7 +1341,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </section>
 
   <!-- the vision: straight on from the film, out of the dark -->
-  <section class="journey vision" id="vision" aria-labelledby="vi-h" data-unit="40" data-progress=".hm-bg">
+  <section class="journey vision pe-day" id="vision" aria-labelledby="vi-h" data-unit="40" data-progress=".hm-bg">
     <div class="hm-bg" aria-hidden="true" style="--img:url('assets/hm-towers.jpg');--img-m:url('assets/hm-towers-m.jpg')"></div>
     <div class="j-stage">
       <div class="j-world">
@@ -1158,7 +1369,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </section>
 
   <!-- how an opportunity reaches our investors: a staircase in depth, one step at a time -->
-  <section class="journey process" id="process" aria-labelledby="pr-h" data-progress=".hm-bg" data-unit="35" data-fog="5600" data-cam0="0.44,0.16,-1150" data-lead="0.7" data-cy="-0.05">
+  <section class="journey process pe-day" id="process" aria-labelledby="pr-h" data-progress=".hm-bg" data-unit="35" data-fog="5600" data-cam0="0.44,0.16,-1150" data-lead="0.7" data-cy="-0.05">
     <div class="hm-bg" aria-hidden="true" style="--img:url('assets/hm-night.jpg');--img-m:url('assets/hm-night-m.jpg')"></div>
     <div class="j-stage">
       <div class="j-head">
@@ -1175,7 +1386,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </div>
   </section>
 
-  <section class="sec hm-photo" id="markets" aria-labelledby="mk-h" data-reveal data-progress=".hm-bg">
+  <section class="sec hm-photo pe-day" id="markets" aria-labelledby="mk-h" data-reveal data-progress=".hm-bg">
     <div class="hm-bg" aria-hidden="true" style="--img:url('assets/hm-pool.jpg');--img-m:url('assets/hm-pool-m.jpg')"></div>
     <div class="wrap">
       <span class="kicker rv">Two markets</span>
@@ -1212,7 +1423,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 
 
-  <section class="sec consult co-home" id="consult" aria-labelledby="co-h" data-reveal data-progress=".bg">
+  <div class="pe-wall" aria-hidden="true"><i></i><svg viewBox="0 0 90 100"><path d="M1 20V32M89 20V32"/><path d="M8 32V98"/><path class="arc" d="M8 98A66 66 0 0 0 74 32"/></svg><i></i></div>
+  <section class="sec consult co-home pe-day" id="consult" aria-labelledby="co-h" data-reveal data-progress=".bg">
     <div class="bg" aria-hidden="true"><i class="bg-a"></i><i class="bg-b"></i></div>
     <div class="wrap consult-grid">
       <div>
@@ -2653,7 +2865,8 @@ let resizeT = 0;
 addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(onResize, 120); });
 sizeEnv(); measure(); computeMx();
 applyHeroMode();
-assembleMark(() => { if (!scrubOn) playStaticName(); });
+/* the globe opening waits for the opening film to burn away (it is open at once when there is no film) */
+(window.__opener || Promise.resolve()).then(() => assembleMark(() => { if (!scrubOn) playStaticName(); }));
 if (reduced) pinToFinalStates();
 pageFrame();
 slabTo(segRest, false);
@@ -2662,5 +2875,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { co
 addEventListener('load', () => { measure(); computeMx(); jMeasure(); jScroll(); });
 })();
 </script>
+<link rel="stylesheet" href="assets/wachat.css">
+<script defer src="assets/wachat.js" data-lang="en" data-base="" data-wa="972547709499"></script>
+<script defer src="assets/blueprint.js"></script>
 </body>
 </html>

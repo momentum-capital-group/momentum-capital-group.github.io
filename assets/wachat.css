@@ -1,0 +1,95 @@
+/* The WhatsApp chat with Itai (assets/wachat.js), in the home page's colours: deep teal #0F4C5C, peach #FCE9DB,
+   mustard #D9A441; the button that opens the chat is polished concrete. Sides follow the page's direction. */
+/* the button: a disc of polished concrete, like the slab in the top bar, the WhatsApp mark pressed into it in pale stone
+   (client, 2026-11-24: no green, no pulse) */
+.wa-float{position:fixed;inset-inline-end:22px;bottom:22px;z-index:150;width:60px;height:60px;border:0;border-radius:50%;isolation:isolate;color:#E9E4DB;display:grid;place-items:center;cursor:pointer;
+  background:linear-gradient(180deg,#4A4A4E 0%,#343437 46%,#28282B 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),0 14px 30px -12px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(18px) scale(.9);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.wa-float::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--grain) 0 0/160px 160px,var(--pits) 0 0/240px 240px;opacity:.2;pointer-events:none}
+.wa-float.show{opacity:1;transform:none;pointer-events:auto}
+.wa-float:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.6),0 20px 36px -12px rgba(0,0,0,.8),0 2px 4px rgba(0,0,0,.35)}
+.wa-float svg{width:28px;height:28px;fill:currentColor;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.55)) drop-shadow(0 1px 0 rgba(255,255,255,.12))}
+.wa-open .wa-float,.wa-open .wa-peek{opacity:0;pointer-events:none}
+
+/* the peek: a message bubble rising by the button at the end of the page */
+.wa-peek{position:fixed;inset-inline-end:22px;bottom:94px;z-index:150;display:flex;align-items:flex-start;gap:10px;max-width:min(300px,calc(100vw - 44px));padding:12px 14px;border:0;border-radius:18px;
+  background:#fff;color:#0F4C5C;text-align:start;font:500 14px/1.45 var(--f-body,system-ui,sans-serif);cursor:pointer;box-shadow:0 24px 50px -18px rgba(7,40,49,.45);
+  opacity:0;transform:translateY(14px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .wa-peek{transform-origin:bottom left}
+.wa-peek.show{opacity:1;transform:none;pointer-events:auto}
+.wa-peek::after{content:"";position:absolute;bottom:-6px;inset-inline-end:24px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.wa-peek img{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.wa-peek .pk{display:grid;gap:2px;min-width:0}
+.wa-peek b{font-weight:600;font-size:13px;color:#0F4C5C}
+.wa-peek .pk-t{min-height:20px;color:#2F5E69}
+
+/* the chat window */
+.wachat{position:fixed;inset:auto 22px 22px auto;margin:0;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100svh - 44px));padding:0;border:0;border-radius:24px;background:#F7EDE4;color:#0F4C5C;
+  box-shadow:0 40px 90px -20px rgba(7,40,49,.6);overflow:hidden;display:none;flex-direction:column;font:500 15px/1.45 var(--f-body,system-ui,sans-serif)}
+[dir=rtl] .wachat{inset:auto auto 22px 22px}
+.wachat[open]{display:flex;animation:wcIn .5s cubic-bezier(.2,.8,.2,1)}
+.wachat::backdrop{background:rgba(7,40,49,.32);backdrop-filter:blur(2px)}
+@keyframes wcIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.wc-head{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px 16px;background:#0F4C5C;color:#FFF6EF}
+.wc-head .ava{position:relative;flex:none}
+.wc-head .ava img{display:block;width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.wc-head .dot{position:absolute;bottom:1px;inset-inline-end:1px;width:11px;height:11px;border-radius:50%;background:#25D366;border:2px solid #0F4C5C}
+.wc-head .who{flex:1;display:grid;gap:2px;min-width:0}
+.wc-head b{font-weight:600;font-size:16px}
+.wc-head small{font-size:12.5px;color:rgba(255,246,239,.7);transition:color .3s}
+.wc-head small.on{color:#E9C27A}
+.wc-x{width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#FFF6EF;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.wc-x:hover{background:rgba(255,255,255,.2)}
+.wc-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wc-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.wc-prog i{display:block;height:100%;width:0;background:#D9A441;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .wc-prog i{margin-inline-start:0}
+/* a faint pattern behind the messages, like a phone's chat wallpaper */
+.wc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 8px;display:flex;flex-direction:column;gap:6px;
+  background-color:#F7EDE4;background-image:radial-gradient(rgba(15,76,92,.07) 1px,transparent 1.4px),radial-gradient(rgba(217,164,65,.08) 1px,transparent 1.4px);background-size:22px 22px,22px 22px;background-position:0 0,11px 11px}
+.wm{position:relative;max-width:84%;padding:8px 12px 7px;border-radius:14px;box-shadow:0 1px 1px rgba(15,76,92,.12);animation:wmIn .35s cubic-bezier(.2,.8,.2,1) both;white-space:pre-line;word-wrap:break-word}
+@keyframes wmIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.wm.him{align-self:flex-start;background:#fff;border-start-start-radius:4px}
+.wm.me{align-self:flex-end;background:#D6ECEA;border-start-end-radius:4px}
+.wm time{display:inline-flex;align-items:center;gap:3px;float:inline-end;margin:6px 0 -2px;margin-inline-start:10px;font-size:11px;color:rgba(15,76,92,.5)}
+.wm .tk{width:16px;height:11px;fill:none;stroke:rgba(15,76,92,.4);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.wm.read .tk{stroke:#1D8AA0}
+.typing{display:inline-flex;gap:4px;padding:4px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:rgba(15,76,92,.45);animation:wcDot 1.1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes wcDot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.caret::after{content:"";display:inline-block;width:2px;height:1.05em;margin-inline-start:2px;vertical-align:-.15em;background:#D9A441;animation:wcCaret .8s steps(1) infinite}
+@keyframes wcCaret{50%{opacity:0}}
+/* the message Itai will get, as a WhatsApp preview */
+.wm.wa{align-self:stretch;max-width:none;margin-top:6px;padding:14px 14px 14px 16px;background:#fff;border:1.5px solid rgba(37,211,102,.55);border-radius:16px;font-size:14px;color:#0F4C5C}
+.wm.wa .wa-mark{display:flex;align-items:center;gap:6px;margin-bottom:8px;color:#1DA851}
+.wm.wa .wa-mark svg{width:18px;height:18px;fill:currentColor}
+/* the answers */
+.wc-foot{padding:10px 14px 6px;display:flex;flex-wrap:wrap;gap:8px;min-height:10px}
+.wc-opt{flex:1 1 calc(50% - 4px);min-height:44px;padding:9px 12px;border:1.5px solid rgba(15,76,92,.22);border-radius:14px;background:#fff;color:#0F4C5C;font:600 14px/1.25 var(--f-body,system-ui,sans-serif);cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s;animation:wmIn .4s cubic-bezier(.2,.8,.2,1) both}
+.wc-opt:hover{border-color:#D9A441;background:#FFF6EF;transform:translateY(-2px)}
+.wc-name{display:flex;gap:8px;width:100%}
+.wc-name input{flex:1;min-width:0;height:46px;padding:0 14px;border:1.5px solid rgba(15,76,92,.2);border-radius:14px;background:#fff;font:500 16px var(--f-body,system-ui,sans-serif);color:#0F4C5C}
+.wc-name input:focus{outline:none;border-color:#D9A441}
+.wc-send{height:46px;padding:0 18px;border:0;border-radius:14px;background:#0F4C5C;color:#FFF6EF;font:600 15px var(--f-body,system-ui,sans-serif);cursor:pointer}
+.wc-skip,.wc-again{width:100%;border:0;background:none;color:rgba(15,76,92,.55);font:500 13px var(--f-body,system-ui,sans-serif);cursor:pointer;padding:4px}
+.wc-go{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:0;border-radius:999px;background:#0F4C5C;color:#fff;font:600 16px var(--f-body,system-ui,sans-serif);cursor:pointer;animation:wmIn .4s both}
+.wc-go svg{width:22px;height:22px;fill:currentColor}
+/* the message box at the bottom, where the visitor's answers type themselves before they're sent */
+.wc-bar{display:flex;align-items:center;gap:8px;padding:6px 12px 14px}
+.wc-box{flex:1;min-width:0;min-height:42px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:#fff;color:#0F4C5C;box-shadow:0 1px 1px rgba(15,76,92,.12);overflow:hidden;white-space:nowrap}
+.wc-ph{color:rgba(15,76,92,.4)}
+.wc-box.busy .wc-ph{display:none}
+.wc-mic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#0F4C5C;transition:background .3s,transform .2s}
+.wc-mic svg{width:18px;height:18px;fill:#FFF6EF}
+[dir=rtl] .wc-mic svg{transform:scaleX(-1)}
+.wc-mic.ready{background:#D9A441}
+.wc-mic.press{transform:scale(.86)}
+@media (max-width:560px){
+  .wachat,[dir=rtl] .wachat{inset:auto 0 0 0;width:100%;max-width:100%;height:88svh;border-radius:24px 24px 0 0}
+  .wa-float{inset-inline-end:16px;bottom:16px}
+  .wa-peek{inset-inline-end:16px;bottom:86px}
+}
+@media (prefers-reduced-motion:reduce){.wm,.wc-opt,.wachat[open]{animation:none}}
