@@ -141,9 +141,32 @@
   const showFloat = () => float.classList.toggle('show', scrollY > innerHeight * 0.6 && !document.documentElement.classList.contains('opener-on'));
   addEventListener('scroll', showFloat, { passive: true }); showFloat();
 
+  /* the live card in the consultation (home pages): when it comes into view, the header says "typing…", three dots
+     bounce, then Itai's message writes itself letter by letter, gets a time, and the reply button wakes up. It plays
+     the peek's part, so the peek stays away on pages that have it. */
+  const live = document.querySelector('.wa-live');
+  if (live) {
+    live.querySelectorAll('.wl-ico').forEach(e => { e.innerHTML = ICON; });
+    const card = live.querySelector('.wl-card'), st = live.querySelector('.wl-who small'), msg = live.querySelector('.wl-msg'), text = msg.dataset.text;
+    const play = async () => {
+      card.classList.add('wl-typing'); st.textContent = st.dataset.typing; st.classList.add('on');
+      await new Promise(r => setTimeout(r, reduce ? 0 : 1700));
+      card.classList.remove('wl-typing'); card.classList.add('wl-said');
+      if (reduce) msg.textContent = text;
+      else for (let i = 1; i <= text.length; i++) { msg.textContent = text.slice(0, i); await new Promise(r => setTimeout(r, 34)); }
+      st.textContent = st.dataset.on; st.classList.remove('on');
+      live.querySelector('.wl-bub time').textContent = now();
+      card.classList.add('wl-done');
+    };
+    if ('IntersectionObserver' in window) {
+      const lio = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { lio.disconnect(); setTimeout(play, reduce ? 0 : 500); } }, { threshold: 0.6 });
+      lio.observe(card);
+    } else play();
+  }
+
   /* the end of the page: once per visit, Itai starts typing the first question in a bubble by the button */
-  let peekDone = false;
-  try { peekDone = sessionStorage.getItem('mm-wa-peek') === '1'; } catch (e) {}
+  let peekDone = !!live;
+  try { peekDone = peekDone || sessionStorage.getItem('mm-wa-peek') === '1'; } catch (e) {}
   const end = document.getElementById('consult') || document.querySelector('footer');
   if (end && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(async es => {

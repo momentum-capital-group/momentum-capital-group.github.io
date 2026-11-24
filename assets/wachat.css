@@ -87,6 +87,42 @@
 [dir=rtl] .wc-mic svg{transform:scaleX(-1)}
 .wc-mic.ready{background:#D9A441}
 .wc-mic.press{transform:scale(.86)}
+/* the live card in the consultation (home pages, on cream): ivory in the double gold frame, Itai online with a soft
+   live ring, his message typing itself, and a gold reply button that catches the light once it's ready */
+.wa-live{margin-top:34px;max-width:440px}
+body.hm .consult-grid > *{min-width:0}
+body.hm .contact-list a{overflow-wrap:anywhere}
+.wl-h{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:500 clamp(21px,1.9vw,27px)/1.2 var(--f-head,inherit);color:#16213A}
+.wl-dot,.wl-ava i{position:relative;flex:none;width:10px;height:10px;border-radius:50%;background:#2FB86A}
+.wl-dot::after,.wl-ava i::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #2FB86A;animation:wlPing 2.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes wlPing{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.8);opacity:0}}
+.wl-card{display:grid;gap:16px;padding:20px;border-radius:22px;background:#FBF7F0;color:#16213A;text-decoration:none;border:1px solid rgba(168,132,63,.7);
+  box-shadow:inset 0 0 0 5px #FBF7F0,inset 0 0 0 6px rgba(168,132,63,.32),0 30px 60px -34px rgba(22,33,58,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.wl-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 5px #FBF7F0,inset 0 0 0 6px rgba(168,132,63,.5),0 40px 70px -34px rgba(22,33,58,.55)}
+.wl-top{display:flex;align-items:center;gap:12px}
+.wl-ava{position:relative;flex:none}
+.wl-ava img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 2px #FBF7F0,0 0 0 3px rgba(168,132,63,.6)}
+.wl-ava i{position:absolute;bottom:0;inset-inline-end:0;width:12px;height:12px;border:2px solid #FBF7F0}
+.wl-ava i::after{inset:-2px}
+.wl-who{flex:1;display:grid;gap:2px;min-width:0}
+.wl-who b{font-weight:600;font-size:16px}
+.wl-who small{font-size:13px;color:#2F8F5A;transition:color .3s}
+.wl-who small.on{color:#A8843F}
+.wl-top .wl-ico svg{display:block;width:24px;height:24px;fill:#A8843F}
+.wl-bub{position:relative;display:block;min-height:48px;padding:12px 16px 10px;border-radius:18px;border-start-start-radius:4px;background:#fff;box-shadow:0 1px 2px rgba(22,33,58,.1);font-size:15.5px;line-height:1.5;color:#16213A}
+.wl-bub .typing{display:none}
+.wl-typing .wl-bub .typing{display:inline-flex}
+.wl-bub .typing i{background:rgba(22,33,58,.4)}
+.wl-said .wl-msg::after{content:"";display:inline-block;width:2px;height:1.05em;margin-inline-start:2px;vertical-align:-.15em;background:#A8843F;animation:wcCaret .8s steps(1) infinite}
+.wl-done .wl-msg::after{display:none}
+.wl-bub time{display:block;text-align:end;margin-top:2px;font-size:11px;color:rgba(22,33,58,.45);min-height:1em}
+.wl-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:999px;color:#16213A;font:600 15.5px/1 var(--f-body,system-ui,sans-serif);
+  background:linear-gradient(135deg,#E8D3A2 0%,#C9A86A 48%,#A8843F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -12px rgba(122,94,40,.7)}
+.wl-cta .wl-ico svg{display:block;width:20px;height:20px;fill:currentColor}
+.wl-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+.wl-done .wl-cta::after{animation:wlShine 4.5s .4s ease-in-out infinite}
+@keyframes wlShine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.wl-dot::after,.wl-ava i::after,.wl-done .wl-cta::after{animation:none}}
 @media (max-width:560px){
   .wachat,[dir=rtl] .wachat{inset:auto 0 0 0;width:100%;max-width:100%;height:88svh;border-radius:24px 24px 0 0}
   .wa-float{inset-inline-end:16px;bottom:16px}

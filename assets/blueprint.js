@@ -157,7 +157,6 @@
     for (let j = 0; j < ny; j++) { const y = Y + H * j / (ny - 1); ax += `M${f(X - 10)} ${f(y)}H${f(X + W + 10)}`; bub += circ(X - 26, y, 12); }
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) col += rect(X + W * i / (nx - 1) - 6, Y + H * j / (ny - 1) - 6, 12, 12);
     add(ax, s0, 0.16, 'ax'); add(bub, s0 + 0.04, 0.1, 'g'); add(col, s0 + 0.08, 0.1);
-    label(X - 26, Y + H + 52, 'tGrid', s0 + 0.1, 'title');
   }
   /* the sheet's furniture */
   function north(add, x, y, s) { add(circ(x, y, 18) + `M${x} ${y - 26}L${x - 7} ${y + 6}L${x} ${y}L${x + 7} ${y + 6}Z`, s, 0.08, 'g'); }
