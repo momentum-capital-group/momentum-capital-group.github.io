@@ -138,13 +138,20 @@
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-wachat]'); if (a) { e.preventDefault(); openChat(); } });
 
   /* the button shows once the visitor is past the first screen and no opening film is playing */
-  const showFloat = () => float.classList.toggle('show', scrollY > innerHeight * 0.6 && !document.documentElement.classList.contains('opener-on'));
+  let atEnd = false;
+  const showFloat = () => float.classList.toggle('show', !atEnd && scrollY > innerHeight * 0.6 && !document.documentElement.classList.contains('opener-on'));
   addEventListener('scroll', showFloat, { passive: true }); showFloat();
 
   /* the live card in the consultation (home pages): when it comes into view, the header says "typing…", three dots
      bounce, then Itai's message writes itself letter by letter, gets a time, and the reply button wakes up. It plays
      the peek's part, so the peek stays away on pages that have it. */
   const live = document.querySelector('.wa-live');
+  /* home pages: the consultation has its own WhatsApp card, so the button steps aside there and never sits on the form */
+  if (live && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const eo = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); atEnd = seen.size > 0; showFloat(); }, { rootMargin: '0px 0px -12% 0px' });
+    [document.getElementById('consult'), document.querySelector('footer')].filter(Boolean).forEach(el => eo.observe(el));
+  }
   if (live) {
     live.querySelectorAll('.wl-ico').forEach(e => { e.innerHTML = ICON; });
     const card = live.querySelector('.wl-card'), st = live.querySelector('.wl-who small'), msg = live.querySelector('.wl-msg'), text = msg.dataset.text;
